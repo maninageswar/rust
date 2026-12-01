@@ -1618,3 +1618,98 @@
 //         Point { x: a, z: c, .. } => println!("x is {a} and z is {c}"),
 //     }
 // }
+
+
+// trait Animal {
+//     fn sound(&self);
+// }
+
+// struct Dog;
+
+// impl Animal for Dog {
+//     fn sound(&self) {
+//         println!("Woof!");
+//     }
+// }
+
+// fn make_sound(animal: &dyn Animal) {
+//     animal.sound();
+// }
+
+// fn main() {
+//     let dog = Dog;
+//     let dog_trait_object: &dyn Animal = &dog;
+//     make_sound(dog_trait_object);
+// }
+
+
+// use std::ops::Add;
+
+// #[derive(Debug, Copy, Clone, PartialEq)]
+// struct Point {
+//     x: i32,
+//     y: i32,
+// }
+
+// impl Add for Point {
+//     type Output = Point;
+
+//     fn add(self, other: Point) -> Point {
+//         Point {
+//             x: self.x + other.x,
+//             y: self.y + other.y,
+//         }
+//     }
+// }
+
+// fn main() {
+//     let p1: Point = Point {
+//         x: 1,
+//         y: 2,
+//     };
+    
+//     let p2: Point = Point {
+//         x: 3,
+//         y: 4,
+//     };
+
+//     println!("{:?}", p1 + p2);
+// }
+
+// fn main() {
+//     let s = String::from("Hello");
+//     let r: str = *s;
+//     println!("{}", s);
+// }
+
+// #[derive(Debug)]
+// struct User {
+//     name: String,
+//     age: i32,
+// }
+
+// fn increase_user_age(mut usr: User) -> User {
+//     usr.age = 45;
+//     usr
+// }
+
+// fn main() {
+//     let mut user1: User = User {
+//         name: String::from("sai"),
+//         age: 25,
+//     };
+
+//     // user1.age = 45;
+
+//     println!("{:?}", increase_user_age(user1));
+// }
+
+fn increase_count(mut count: i32) {
+    count += 1;
+}
+
+fn main() {
+    let mut count = 0;
+    increase_count(count);
+    println!("{}", count);
+}
